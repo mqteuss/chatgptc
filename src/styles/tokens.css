@@ -1,0 +1,303 @@
+/* ==========================================================================
+   ChatGPT Visual Style — Design Tokens
+   Calibrated from @openai/apps-sdk-ui & chatgpt-visual-style reference.
+   Supports both [data-theme="dark"] and [data-theme="light"].
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --ui-font-size: 14px;
+  --ui-font-delta: 0px;
+  --font-sans: "Google Sans", "Google Sans Text", ui-sans-serif, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica", "Arial",
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  --font-brand: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code",
+    "JetBrains Mono", "Menlo", "Monaco", "Consolas", monospace;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Spatial Grid & Radius Scale */
+  --spacing-unit: 0.25rem; /* 4px */
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Control Sizing Scale (4px grid) */
+  --control-size-xs: 26px;
+  --control-size-sm: 28px;
+  --control-size-md: 32px;
+  --control-size-lg: 36px;
+  --control-size-xl: 40px;
+
+  /* Motion Curves & Durations */
+  --cubic-enter: cubic-bezier(0.19, 1, 0.22, 1);
+  --cubic-exit: cubic-bezier(0.8, 0, 0.4, 1);
+  --cubic-exit-snappy: cubic-bezier(0.65, 0, 0.4, 1);
+  --cubic-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-duration-basic: 150ms;
+  --dur-micro: 120ms;
+  --dur-fast: 150ms;
+  --dur-panel: 300ms;
+  --dur-popover-in: 350ms;
+  --dur-popover-out: 200ms;
+  --dur-menu-out: 150ms;
+
+  /* Semantic Surfaces (Dark Luminance Stacking — Pure Black Main Canvas) */
+  --color-surface: #000000;
+  --color-surface-secondary: #101010;
+  --color-surface-tertiary: #090909;
+  --color-surface-elevated: #1c1c1e;
+  --color-surface-elevated-secondary: #28282b;
+  --color-code-bg: #080808;
+  --color-code-header: #121212;
+  --color-backdrop: rgb(0 0 0 / 60%);
+  --color-scrim: rgb(0 0 0 / 56%);
+  --header-fade: linear-gradient(
+    to bottom,
+    #000000 0%,
+    rgb(0 0 0 / 84%) 42%,
+    rgb(0 0 0 / 0%) 100%
+  );
+  --footer-fade: linear-gradient(
+    to top,
+    #000000 0%,
+    rgb(0 0 0 / 84%) 42%,
+    rgb(0 0 0 / 0%) 100%
+  );
+  --dock-fade: linear-gradient(to top, #000000 72%, rgb(0 0 0 / 0%));
+
+  /* Semantic Text */
+  --color-text: #ffffff;
+  --color-text-reading: #ececef;
+  --color-text-secondary: #afafaf;
+  --color-text-tertiary: #8f8f8f;
+  --color-text-inverse: #0d0d0d;
+  --color-text-disabled: #5d5d5d;
+
+  /* Markdown Inline Code Pills */
+  --color-md-code-bg: rgb(148 163 184 / 13%);
+  --color-md-code-border: rgb(148 163 184 / 13%);
+  --color-md-code-text: #d6e2f5;
+
+  /* Alpha Scale (Dark) */
+  --alpha-04: rgb(255 255 255 / 4%);
+  --alpha-06: rgb(255 255 255 / 6%);
+  --alpha-08: rgb(255 255 255 / 8%);
+  --alpha-10: rgb(255 255 255 / 10%);
+  --alpha-12: rgb(255 255 255 / 12%);
+  --alpha-15: rgb(255 255 255 / 15%);
+  --alpha-20: rgb(255 255 255 / 20%);
+  --alpha-25: rgb(255 255 255 / 25%);
+
+  /* Semantic Borders (Dark Hairlines) */
+  --color-border-hairline: rgb(255 255 255 / 4.5%);
+  --color-border-subtle: rgb(255 255 255 / 6%);
+  --color-border: rgb(255 255 255 / 12%);
+  --color-border-outline: rgb(255 255 255 / 22%);
+  --color-border-strong: rgb(255 255 255 / 28%);
+  --color-focus-border: rgb(255 255 255 / 50%);
+
+  /* Soft & Solid Monochrome Interactive Surfaces */
+  --color-soft-bg: rgb(255 255 255 / 9%);
+  --color-soft-bg-hover: rgb(255 255 255 / 14%);
+  --color-soft-bg-active: rgb(255 255 255 / 18%);
+
+  --color-solid-bg: #f3f3f3;
+  --color-solid-bg-hover: #dcdcdc;
+  --color-solid-text: #0d0d0d;
+
+  /* Segmented Control Track / Thumb */
+  --color-track-bg: #090909;
+  --color-thumb-bg: #1e1e20;
+  --color-thumb-border: rgb(255 255 255 / 12%);
+  --shadow-thumb: 0 1px 4px -1px rgb(0 0 0 / 55%);
+
+  /* Accent & Focus Ring */
+  --color-accent: #0285ff;
+  --color-accent-text: #66b5ff;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 36%, transparent);
+  --color-ring: var(--color-accent);
+  --shimmer-highlight: #ffffff;
+
+  /* Semantic Accents (Strict Status / Syntax Only) */
+  --blue-400: #0285ff;
+  --blue-500: #0169cc;
+  --green-400: #04b84c;
+  --green-500: #00a240;
+  --green-text: #40c977;
+  --green-soft-bg: rgb(4 184 76 / 14%);
+  --green-soft-border: rgb(4 184 76 / 24%);
+  --orange-400: #fb6a22;
+  --orange-500: #e25507;
+  --amber-text: #ff9c5f;
+  --amber-soft-bg: rgb(251 106 34 / 14%);
+  --amber-soft-border: rgb(251 106 34 / 24%);
+  --red-400: #fa423e;
+  --red-500: #e02e2a;
+  --red-text: #ff6764;
+  --red-soft-bg: rgb(250 66 62 / 14%);
+  --red-soft-border: rgb(250 66 62 / 24%);
+  --purple-400: #924ff7;
+
+  /* Diff Syntax Surface Colors (Calibrated #63984F / #DB5454 Palette) */
+  --diff-add-ink: #63984f;
+  --diff-add-bg: rgb(99 152 79 / 15%);
+  --diff-del-ink: #db5454;
+  --diff-del-bg: rgb(219 84 84 / 15%);
+  --diff-hunk-bg: rgb(255 255 255 / 4%);
+  --diff-empty-bg: rgb(255 255 255 / 2%);
+
+  /* Switch */
+  --switch-off-bg: #414141;
+  --switch-off-hover: #4f4f4f;
+  --switch-on-bg: var(--color-accent);
+  --switch-thumb-bg: #0d0d0d;
+  --switch-on-thumb-bg: var(--color-accent-contrast);
+
+  /* Shadows (Popovers / Menus / Modal Dialogs Only) */
+  --shadow-hairline: 0 0 0 1px rgb(255 255 255 / 10%);
+  --shadow-popover: 0 10px 24px -4px rgb(0 0 0 / 42%),
+    0 4px 10px -4px rgb(0 0 0 / 28%);
+  --shadow-sheet: 0 20px 48px -8px rgb(0 0 0 / 58%);
+  --shadow-composer: 0 2px 12px rgb(0 0 0 / 26%);
+
+  --scroll-thumb: rgb(255 255 255 / 20%);
+  --scroll-thumb-hover: rgb(255 255 255 / 32%);
+
+  --sidebar-w: 260px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Semantic Surfaces (Light Luminance Stacking) */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f9f9f9;
+  --color-surface-tertiary: #f3f3f3;
+  --color-surface-elevated: #ffffff;
+  --color-surface-elevated-secondary: #f9f9f9;
+  --color-code-bg: #fcfcfc;
+  --color-code-header: #f9f9f9;
+  --color-backdrop: rgb(13 13 13 / 28%);
+  --color-scrim: rgb(13 13 13 / 24%);
+  --header-fade: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    rgb(255 255 255 / 84%) 42%,
+    rgb(255 255 255 / 0%) 100%
+  );
+  --footer-fade: linear-gradient(
+    to top,
+    #ffffff 0%,
+    rgb(255 255 255 / 84%) 42%,
+    rgb(255 255 255 / 0%) 100%
+  );
+  --dock-fade: linear-gradient(to top, #ffffff 74%, rgb(255 255 255 / 0%));
+
+  /* Semantic Text */
+  --color-text: #0d0d0d;
+  --color-text-reading: #141416;
+  --color-text-secondary: #5d5d5d;
+  --color-text-tertiary: #8f8f8f;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #8f8f8f;
+
+  /* Markdown Inline Code Pills */
+  --color-md-code-bg: rgb(15 23 42 / 7%);
+  --color-md-code-border: rgb(15 23 42 / 9%);
+  --color-md-code-text: #1e293b;
+
+  /* Alpha Scale (Light) */
+  --alpha-04: rgb(13 13 13 / 4%);
+  --alpha-06: rgb(13 13 13 / 6%);
+  --alpha-08: rgb(13 13 13 / 8%);
+  --alpha-10: rgb(13 13 13 / 10%);
+  --alpha-12: rgb(13 13 13 / 12%);
+  --alpha-15: rgb(13 13 13 / 15%);
+  --alpha-20: rgb(13 13 13 / 20%);
+  --alpha-25: rgb(13 13 13 / 25%);
+
+  /* Semantic Borders (Light Hairlines) */
+  --color-border-hairline: rgb(13 13 13 / 4%);
+  --color-border-subtle: rgb(13 13 13 / 6%);
+  --color-border: rgb(13 13 13 / 10%);
+  --color-border-outline: rgb(13 13 13 / 16%);
+  --color-border-strong: rgb(13 13 13 / 22%);
+  --color-focus-border: rgb(13 13 13 / 48%);
+
+  /* Soft & Solid Monochrome Interactive Surfaces */
+  --color-soft-bg: rgb(13 13 13 / 6%);
+  --color-soft-bg-hover: rgb(13 13 13 / 10%);
+  --color-soft-bg-active: rgb(13 13 13 / 14%);
+
+  --color-solid-bg: #181818;
+  --color-solid-bg-hover: #303030;
+  --color-solid-text: #ffffff;
+
+  /* Segmented Control Track / Thumb */
+  --color-track-bg: #ededed;
+  --color-thumb-bg: #ffffff;
+  --color-thumb-border: rgb(13 13 13 / 8%);
+  --shadow-thumb: 0 1px 4px -1px rgb(0 0 0 / 18%);
+
+  /* Accent & Focus Ring */
+  --color-accent: #0169cc;
+  --color-accent-text: #0169cc;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --color-ring: var(--color-accent);
+  --shimmer-highlight: #cdcdcd;
+
+  /* Semantic Accents (Light contrast calibrated) */
+  --green-text: #008635;
+  --green-soft-bg: rgb(4 184 76 / 12%);
+  --green-soft-border: rgb(0 162 64 / 22%);
+  --amber-text: #b9480d;
+  --amber-soft-bg: rgb(251 106 34 / 10%);
+  --amber-soft-border: rgb(226 85 7 / 24%);
+  --red-text: #ba2623;
+  --red-soft-bg: rgb(250 66 62 / 10%);
+  --red-soft-border: rgb(224 46 42 / 24%);
+
+  /* Diff Syntax Surface Colors */
+  --diff-add-ink: #477935;
+  --diff-add-bg: rgb(99 152 79 / 12%);
+  --diff-del-ink: #c63b3b;
+  --diff-del-bg: rgb(219 84 84 / 12%);
+  --diff-hunk-bg: rgb(13 13 13 / 4%);
+  --diff-empty-bg: rgb(13 13 13 / 2%);
+
+  /* Switch */
+  --switch-off-bg: #dfdfdf;
+  --switch-off-hover: #cdcdcd;
+  --switch-on-bg: var(--color-accent);
+  --switch-thumb-bg: #ffffff;
+  --switch-on-thumb-bg: var(--color-accent-contrast);
+
+  /* Shadows */
+  --shadow-hairline: 0 0 0 1px rgb(0 0 0 / 8%);
+  --shadow-popover: 0 10px 20px -4px rgb(0 0 0 / 11%),
+    0 4px 8px -4px rgb(0 0 0 / 8%);
+  --shadow-sheet: 0 20px 44px -8px rgb(0 0 0 / 16%);
+  --shadow-composer: 0 2px 10px rgb(0 0 0 / 5%);
+
+  --scroll-thumb: rgb(13 13 13 / 20%);
+  --scroll-thumb-hover: rgb(13 13 13 / 34%);
+}
